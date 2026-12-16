@@ -1,0 +1,9 @@
+{
+  "name": "lutin-studios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lutin Studios website with live Roblox stats",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
