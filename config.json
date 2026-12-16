@@ -13,35 +13,60 @@
       "title": "Throw Devil Fruits For Anime",
       "tagline": "Throw devil fruits down a giant track and catch rare anime characters.",
       "mau": null,
-      "peakCCU": 5624
+      "peakCCU": 5624,
+      "universeId": 10775667396,
+      "votesFallback": {
+        "upVotes": 18138,
+        "downVotes": 289
+      }
     },
     {
       "placeId": 82176277666698,
       "title": "+1 Speed MineCart Escape",
       "tagline": "Gain +1 speed every second and race your minecart through endless mines.",
       "mau": null,
-      "peakCCU": 11077
+      "peakCCU": 11077,
+      "universeId": 10370591880,
+      "votesFallback": {
+        "upVotes": 6104,
+        "downVotes": 4142
+      }
     },
     {
       "placeId": 79042979041505,
       "title": "Greedy Eggs",
       "tagline": "Plant eggs, watch them grow to the moon and harvest before lightning strikes.",
       "mau": null,
-      "peakCCU": 2154
+      "peakCCU": 2154,
+      "universeId": 10753796828,
+      "votesFallback": {
+        "upVotes": 542,
+        "downVotes": 179
+      }
     },
     {
       "placeId": 77633911436182,
       "title": "+1 Chicken Keyboard Escape",
       "tagline": "Every move makes your chicken faster. Escape every stage with ASMR vibes.",
       "mau": null,
-      "peakCCU": 310
+      "peakCCU": 310,
+      "universeId": 10651173410,
+      "votesFallback": {
+        "upVotes": 966,
+        "downVotes": 64
+      }
     },
     {
       "placeId": 127268459315915,
       "title": "Where is my Kukirin?",
       "tagline": "Find your one scooter among 500,000 identical ones. Good luck.",
       "mau": null,
-      "peakCCU": 54
+      "peakCCU": 54,
+      "universeId": 10770390828,
+      "votesFallback": {
+        "upVotes": 27,
+        "downVotes": 10
+      }
     }
   ],
   "team": [
