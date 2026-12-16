@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lutin Studios — Roblox games, live</title>
+  <meta name="description" content="Our Roblox games with live player counts, visits and favorites, updated every few seconds.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700;800;900&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/icon-256.png">
+  <meta property="og:image" content="img/icon.webp">
+  <meta name="theme-color" content="#0a0614">
+</head>
+<body>
+  <!-- animated background -->
+  <div class="bg" aria-hidden="true">
+    <canvas id="galaxy"></canvas>
+    <canvas id="particles"></canvas>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="nav" id="top">
+    <a class="brand" href="#top" aria-label="Home">
+      <span class="brand-mark"><svg viewBox="0 0 64 48" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f0d9ff"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><path fill="url(#cg)" d="M32 1l7 9-7 9-7-9z"/><path fill="url(#cg)" d="M4 20l15 11 13-12 13 12 15-11-7 24c-14-5-28-5-42 0z"/></svg></span>
+      <span class="brand-name"><b data-studio-name>LUTIN</b><span data-studio-suffix>STUDIOS</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#live">Live</a>
+      <a href="#games">Games</a>
+      <a href="#studio">Studio</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <span class="live-pill" title="Players in our games right now"><i class="dot"></i><b data-total-playing-compact>—</b> playing</span>
+      <a class="btn btn-small btn-primary" href="#contact">Contact us</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow reveal"><i class="dot"></i> LIVE · <span data-total-games>0</span> GAMES · <span data-updated>connecting…</span></div>
+        <h1 class="reveal">
+          <span class="line">We build games</span>
+          <span class="line grad">players can't stop playing.</span>
+        </h1>
+        <p class="lead reveal" data-studio-tagline>We build Roblox games millions of players love.</p>
+        <div class="cta-row reveal">
+          <a class="btn btn-primary" href="#games">Explore our games <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="#team">Meet the owners</a>
+        </div>
+
+        <div class="hero-counter reveal">
+          <div class="hc-label"><i class="dot"></i> Playing our games right now</div>
+          <div class="hc-value"><span class="odo" data-odo="playing">0</span></div>
+          <div class="hc-sub"><span data-playing-delta class="delta">—</span><span class="sep">·</span>all-time peak <b data-odo-text="peak">—</b></div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="marquee">
+          <div class="mq-col" data-mq="0"></div>
+          <div class="mq-col rev" data-mq="1"></div>
+          <div class="mq-col" data-mq="2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAT STRIP -->
+    <section class="stats" id="live">
+      <article class="stat stat-main">
+        <div class="stat-label"><i class="dot"></i> Playing now</div>
+        <div class="stat-value"><span class="odo" data-odo="playing">0</span></div>
+        <div class="stat-foot"><span class="spark" data-spark></span></div>
+      </article>
+      <article class="stat">
+        <div class="stat-label">All-time visits</div>
+        <div class="stat-value"><span class="odo" data-odo="visits">0</span></div>
+        <div class="stat-foot"><span data-visits-rate>tracking…</span></div>
+      </article>
+      <article class="stat">
+        <div class="stat-label">Favorites</div>
+        <div class="stat-value"><span class="odo" data-odo="favorites">0</span></div>
+        <div class="stat-foot">across all games</div>
+      </article>
+      <article class="stat">
+        <div class="stat-label">Liked</div>
+        <div class="stat-value"><span class="odo" data-odo="liked">0</span><small>%</small></div>
+        <div class="stat-foot"><span data-odo-text="upVotes">—</span> likes</div>
+      </article>
+      <article class="stat">
+        <div class="stat-label" data-mau-label>Visits · last 24h</div>
+        <div class="stat-value"><span class="odo" data-odo="period">0</span></div>
+        <div class="stat-foot" data-period-foot>tracked live</div>
+      </article>
+      <article class="stat">
+        <div class="stat-label">Peak concurrent</div>
+        <div class="stat-value"><span class="odo" data-odo="peak">0</span></div>
+        <div class="stat-foot" data-peak-at>all-time, tracked</div>
+      </article>
+    </section>
+
+    <!-- LIVE DASHBOARD -->
+    <section class="dash">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Live dashboard</div>
+          <h2>Every player, <span class="grad">every second.</span></h2>
+        </div>
+        <p class="muted">Pulled straight from Roblox every few seconds. Watch players join, leave and visits climb in real time.</p>
+      </div>
+
+      <div class="dash-grid">
+        <div class="panel chart-panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Concurrent players</div>
+              <div class="panel-sub"><i class="dot"></i> <span data-odo-text="playing">—</span> right now</div>
+            </div>
+            <div class="tabs" role="tablist">
+              <button class="tab active" data-range="1h">1H</button>
+              <button class="tab" data-range="6h">6H</button>
+              <button class="tab" data-range="24h">24H</button>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chart"></canvas>
+            <div class="chart-tip" id="chartTip"></div>
+            <div class="chart-empty" id="chartEmpty">Collecting live data… the chart fills up while the site is running.</div>
+          </div>
+        </div>
+
+        <div class="panel share-panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Live by game</div>
+              <div class="panel-sub">share of current players</div>
+            </div>
+          </div>
+          <ol class="share-list" id="shareList"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAMES -->
+    <section class="games" id="games">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Our games</div>
+          <h2>Jump in. <span class="grad">Play now.</span></h2>
+        </div>
+        <div class="sort" role="tablist" aria-label="Sort games">
+          <button class="tab active" data-sort="playing">Most playing</button>
+          <button class="tab" data-sort="visits">Most visits</button>
+          <button class="tab" data-sort="created">Newest</button>
+        </div>
+      </div>
+      <div class="game-grid" id="gameGrid">
+        <div class="game-skel"></div><div class="game-skel"></div><div class="game-skel"></div>
+      </div>
+    </section>
+
+    <!-- STUDIO -->
+    <section class="studio" id="studio">
+      <div class="section-head">
+        <div>
+          <div class="kicker">The studio</div>
+          <h2>Small team. <span class="grad">Big numbers.</span></h2>
+        </div>
+        <p class="muted">We design, build and run every game ourselves, from the first prototype to the weekly update.</p>
+      </div>
+      <div class="pillars">
+        <article class="pillar">
+          <div class="pillar-ico"><svg viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-8"/><path d="M14 7h6v6"/></svg></div>
+          <h3>Built to grow</h3>
+          <p>Fast loops, clear goals and rewards that keep players coming back day after day.</p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+          <h3>Live every week</h3>
+          <p>Events, codes and new content on a steady schedule, so there is always something new.</p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <h3>Driven by data</h3>
+          <p>Retention, thumbnails and pricing tested on real players, not guesses.</p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"/></svg></div>
+          <h3>Made for players</h3>
+          <p>Fair, fun and family-friendly. No pay-to-win walls, just games worth sharing.</p>
+        </article>
+      </div>
+
+      <div class="team" id="team" hidden>
+        <div class="section-head">
+          <div>
+            <div class="kicker">The owners</div>
+            <h2>Two founders. <span class="grad">One crown.</span></h2>
+          </div>
+          <p class="muted">Lutin Studios is run by its two owners. Every game, update and idea goes through us.</p>
+        </div>
+        <div class="team-grid" id="teamGrid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="contact-card">
+        <div class="contact-glow" aria-hidden="true"></div>
+        <div class="contact-icon"><span class="ring"></span><img src="img/icon.webp" alt="Lutin Studios logo"></div>
+        <div class="kicker">Contact</div>
+        <h2>Let's talk. <span class="grad">DM us on X.</span></h2>
+        <p class="muted">Partnerships, questions, feedback or just want to say hi? Send a DM to one of the owners on X. We read every message ourselves.</p>
+        <div class="cta-row center" id="contactLinks"></div>
+        <div class="cta-row center">
+          <a class="btn btn-ghost" data-group href="#" hidden>Roblox group</a>
+          <a class="btn btn-ghost" data-email href="#" hidden>Email us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand"><img src="img/icon-256.png" alt=""><span>© <span data-year></span> <span data-studio-full>Lutin Studios</span>. All rights reserved.</span></div>
+    <div class="muted">Live data from public Roblox APIs · <span data-source>—</span> · Not affiliated with Roblox Corporation.</div>
+  </footer>
+
+  <script src="app.js?v=21"></script>
+</body>
+</html>

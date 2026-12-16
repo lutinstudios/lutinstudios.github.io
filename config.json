@@ -1,0 +1,63 @@
+{
+  "studio": {
+    "name": "Lutin",
+    "suffix": "Studios",
+    "tagline": "We build Roblox games millions of players love.",
+    "robloxGroup": "https://www.roblox.com/communities/671287092",
+    "email": ""
+  },
+  "pollSeconds": 3,
+  "games": [
+    {
+      "placeId": 91473411977820,
+      "title": "Throw Devil Fruits For Anime",
+      "tagline": "Throw devil fruits down a giant track and catch rare anime characters.",
+      "mau": null,
+      "peakCCU": 5624
+    },
+    {
+      "placeId": 82176277666698,
+      "title": "+1 Speed MineCart Escape",
+      "tagline": "Gain +1 speed every second and race your minecart through endless mines.",
+      "mau": null,
+      "peakCCU": 11077
+    },
+    {
+      "placeId": 79042979041505,
+      "title": "Greedy Eggs",
+      "tagline": "Plant eggs, watch them grow to the moon and harvest before lightning strikes.",
+      "mau": null,
+      "peakCCU": 2154
+    },
+    {
+      "placeId": 77633911436182,
+      "title": "+1 Chicken Keyboard Escape",
+      "tagline": "Every move makes your chicken faster. Escape every stage with ASMR vibes.",
+      "mau": null,
+      "peakCCU": 310
+    },
+    {
+      "placeId": 127268459315915,
+      "title": "Where is my Kukirin?",
+      "tagline": "Find your one scooter among 500,000 identical ones. Good luck.",
+      "mau": null,
+      "peakCCU": 54
+    }
+  ],
+  "team": [
+    {
+      "robloxId": 3477688752,
+      "name": "Laze",
+      "role": "Owner",
+      "x": "https://x.com/LazetooCrazy",
+      "avatar": "img/laze.jpg"
+    },
+    {
+      "robloxId": 812619024,
+      "name": "Luca",
+      "role": "Owner",
+      "x": "https://x.com/TakeLuca",
+      "avatar": "img/luca.jpg"
+    }
+  ]
+}
