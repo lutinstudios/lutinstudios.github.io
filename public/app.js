@@ -128,6 +128,8 @@
     },
     ids() { return this.config.games.map(g => this.uids[String(g.placeId)]).filter(Boolean); },
     async poll() {
+      // browser mode: ask the proxy at most every 5 s, every visitor has their own limit
+      if (this.lastGames.length && Date.now() - (this.updatedAt || 0) < 5000) return;
       const ids = this.ids().join(",");
       if (Date.now() - this.lastThumbs > 600e3) {
         this.lastThumbs = Date.now();
@@ -141,7 +143,7 @@
       }
       const games = await this.rbx("games", `/v1/games?universeIds=${ids}`);
       let votes = { data: [] };
-      try { votes = await this.rbx("games", `/v1/games/votes?universeIds=${ids}`); } catch {}
+      if (!this.noVotes) try { votes = await this.rbx("games", `/v1/games/votes?universeIds=${ids}`); } catch { this.noVotes = true; }
       const vm = Object.fromEntries(votes.data.map(v => [v.id, v]));
       const by = Object.fromEntries(games.data.map(g => [g.id, g]));
       const now = Date.now();
@@ -149,7 +151,7 @@
       this.lastGames = this.config.games.map((cfg, order) => {
         const uid = this.uids[String(cfg.placeId)], g = by[uid];
         if (!g) return null;
-        const v = vm[uid] || old[uid] || { upVotes: 0, downVotes: 0 };
+        const v = vm[uid] || old[uid] || cfg.votesFallback || { upVotes: 0, downVotes: 0 };
         const tv = v.upVotes + v.downVotes;
         const pk = (this.peaks.games[uid] ??= { value: 0, at: null });
         if (g.playing > pk.value) { pk.value = g.playing; pk.at = now; }
@@ -203,7 +205,7 @@
           avatar: m.avatar || this.users[m.robloxId]?.avatar || null,
           roblox: m.robloxId ? `https://www.roblox.com/users/${m.robloxId}/profile` : m.roblox || null })),
         serverTime: Date.now(), updatedAt: this.updatedAt,
-        pollMs: 3000, source: "roproxy.com (browser)", games,
+        pollMs: 5000, source: "roproxy.com (browser)", games,
         totals: {
           games: games.length, playing: games.reduce((s, g) => s + g.playing, 0), visits: games.reduce((s, g) => s + g.visits, 0),
           favorites: games.reduce((s, g) => s + g.favorites, 0), upVotes: games.reduce((s, g) => s + g.upVotes, 0),
