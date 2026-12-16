@@ -153,12 +153,14 @@
         const tv = v.upVotes + v.downVotes;
         const pk = (this.peaks.games[uid] ??= { value: 0, at: null });
         if (g.playing > pk.value) { pk.value = g.playing; pk.at = now; }
+        const hub = typeof cfg.peakCCU === "number" && cfg.peakCCU >= pk.value;
+        const peak = hub ? cfg.peakCCU : pk.value, peakAt = hub ? (cfg.peakDate ? Date.parse(cfg.peakDate) : null) : pk.at;
         return {
           order, universeId: uid, placeId: g.rootPlaceId, name: cfg.title || g.name, tagline: cfg.tagline || "",
           playing: g.playing, visits: g.visits, favorites: g.favoritedCount, upVotes: v.upVotes, downVotes: v.downVotes,
           likeRatio: tv ? v.upVotes / tv : null, maxPlayers: g.maxPlayers, genre: g.genre_l2 || g.genre_l1,
           created: g.created, updated: g.updated, url: `https://www.roblox.com${g.canonicalUrlPath || "/games/" + g.rootPlaceId}`,
-          mau: cfg.mau ?? null, peak: pk.value, peakAt: pk.at,
+          mau: cfg.mau ?? null, peak, peakAt, peakFromCreatorHub: hub,
         };
       }).filter(Boolean);
       const tp = this.lastGames.reduce((s, g) => s + g.playing, 0);
@@ -192,6 +194,8 @@
         visits24h: day.games[g.universeId], visits1h: hour.games[g.universeId],
       }));
       const mk = games.filter(g => typeof g.mau === "number");
+      const best = games.reduce((b, g) => (g.peak > (b?.peak || 0) ? g : b), null);
+      const useBest = best && best.peak > this.peaks.total.value;
       const cutoff = Date.now() - RANGE_MS[range];
       return {
         studio: this.config.studio,
@@ -203,7 +207,8 @@
         totals: {
           games: games.length, playing: games.reduce((s, g) => s + g.playing, 0), visits: games.reduce((s, g) => s + g.visits, 0),
           favorites: games.reduce((s, g) => s + g.favorites, 0), upVotes: games.reduce((s, g) => s + g.upVotes, 0),
-          downVotes: games.reduce((s, g) => s + g.downVotes, 0), peak: this.peaks.total.value, peakAt: this.peaks.total.at,
+          downVotes: games.reduce((s, g) => s + g.downVotes, 0), peak: useBest ? best.peak : this.peaks.total.value, peakAt: useBest ? best.peakAt : this.peaks.total.at,
+          peakGame: useBest ? best.name : null,
           visits1h: hour.total, visits1hCoveredMs: hour.coveredMs, visits24h: day.total, visits24hCoveredMs: day.coveredMs,
           mau: mk.length ? mk.reduce((s, g) => s + g.mau, 0) : null,
         },
@@ -220,7 +225,7 @@
     }
     if (mode === "server") {
       try { const d = await getServer(); serverFails = 0; return d; }
-      catch (e) { if (++serverFails >= 2) mode = "local"; else throw e; }
+      catch (e) { if (/HTTP 404|not json/.test(e.message) || ++serverFails >= 2) mode = "local"; else throw e; }
     }
     return Local.payload();
   }
