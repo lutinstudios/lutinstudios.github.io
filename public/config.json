@@ -67,6 +67,17 @@
         "upVotes": 27,
         "downVotes": 10
       }
+    },
+    {
+      "placeId": 117449761871368,
+      "title": "Butterfly for Animals",
+      "tagline": "Throw butterfly knives at animals, catch them all and hatch eggs for rare ones.",
+      "mau": null,
+      "universeId": 10747048537,
+      "votesFallback": {
+        "upVotes": 82,
+        "downVotes": 12
+      }
     }
   ],
   "team": [
