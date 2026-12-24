@@ -78,6 +78,17 @@
         "upVotes": 82,
         "downVotes": 12
       }
+    },
+    {
+      "placeId": 78248247281681,
+      "title": "Aerial Rivals",
+      "tagline": "Volleyball, but with your feet: fly over the net and smash it down with a bicycle kick. 1v1 up to 4v4.",
+      "mau": null,
+      "universeId": 10781866648,
+      "votesFallback": {
+        "upVotes": 1,
+        "downVotes": 0
+      }
     }
   ],
   "team": [
