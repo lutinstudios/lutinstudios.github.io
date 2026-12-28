@@ -1,0 +1,44 @@
+{
+  "updatedAt": "2026-12-28T04:50:21.856Z",
+  "total": {
+    "value": 128,
+    "at": "2026-12-28T04:50:21.852Z"
+  },
+  "games": {
+    "10775667396": {
+      "value": 79,
+      "at": "2026-12-28T04:50:21.852Z",
+      "name": "[😈TD!] Throw Devil Fruits For Anime"
+    },
+    "10370591880": {
+      "value": 1,
+      "at": "2026-12-28T04:50:21.852Z",
+      "name": "[👟X1.000.000🏆X25]+1 Speed MineCart Escape"
+    },
+    "10753796828": {
+      "value": 0,
+      "at": null,
+      "name": "Greedy Eggs🥚"
+    },
+    "10651173410": {
+      "value": 0,
+      "at": null,
+      "name": "🐔+1 Chicken Keyboard Escape"
+    },
+    "10770390828": {
+      "value": 0,
+      "at": null,
+      "name": "Where is my Kukirin?"
+    },
+    "10747048537": {
+      "value": 18,
+      "at": "2026-12-28T04:50:21.852Z",
+      "name": "Butterfly for Animals"
+    },
+    "10781866648": {
+      "value": 30,
+      "at": "2026-12-28T04:50:21.852Z",
+      "name": "[BETA] Aerial Rivals"
+    }
+  }
+}
