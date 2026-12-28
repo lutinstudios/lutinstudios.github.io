@@ -1,0 +1,81 @@
+// Measures the live player count of every game in public/config.json and keeps the
+// highest value ever seen in peaks.json. Runs in GitHub Actions around the clock;
+// the website reads the file from the "data" branch, so every visitor sees the same peak.
+// Usage: node scripts/track-peaks.mjs <path/to/peaks.json>   (env DURATION_MIN, INTERVAL_S, PUSH=1)
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+
+const file = process.argv[2] || "peaks.json";
+const durationMs = Number(process.env.DURATION_MIN || 0) * 60e3;
+const intervalMs = Number(process.env.INTERVAL_S || 20) * 1e3;
+const push = process.env.PUSH === "1";
+const cfg = JSON.parse(fs.readFileSync(new URL("../public/config.json", import.meta.url), "utf8"));
+
+const read = () => { try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return {}; } };
+const peaks = Object.assign({ updatedAt: null, total: { value: 0, at: null }, games: {} }, read());
+
+async function getJSON(p) {
+  for (const host of ["games.roblox.com", "games.roproxy.com"]) {
+    try {
+      const r = await fetch(`https://${host}${p}`, { headers: { accept: "application/json" } });
+      if (r.ok) return await r.json();
+    } catch {}
+  }
+  throw new Error("Roblox API unreachable");
+}
+
+async function universeIds() {
+  const ids = [];
+  for (const g of cfg.games) {
+    if (g.universeId) { ids.push(g.universeId); continue; }
+    try {
+      const r = await fetch(`https://apis.roblox.com/universes/v1/places/${g.placeId}/universe`);
+      const j = await r.json(); if (j.universeId) ids.push(j.universeId);
+    } catch {}
+  }
+  return ids;
+}
+
+let dirty = false, lastPush = 0;
+async function measure(ids) {
+  const { data = [] } = await getJSON(`/v1/games?universeIds=${ids.join(",")}`);
+  const now = new Date().toISOString();
+  let total = 0;
+  for (const g of data) {
+    total += g.playing || 0;
+    const pk = peaks.games[g.id] ??= { value: 0, at: null, name: g.name };
+    pk.name = g.name;
+    if ((g.playing || 0) > pk.value) { pk.value = g.playing; pk.at = now; dirty = true; console.log(`${g.name}: new peak ${g.playing}`); }
+  }
+  if (total > peaks.total.value) { peaks.total = { value: total, at: now }; dirty = true; console.log(`total: new peak ${total}`); }
+  return total;
+}
+
+function save(force = false) {
+  if (!dirty) return;
+  peaks.updatedAt = new Date().toISOString();
+  fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(peaks, null, 2) + "\n");
+  if (!push || (!force && Date.now() - lastPush < 120e3)) return;
+  const cwd = path.dirname(path.resolve(file));
+  const git = (...a) => execFileSync("git", a, { cwd, stdio: "inherit" });
+  try {
+    git("add", path.basename(file));
+    git("-c", "user.name=lutin-peaks-bot", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
+      "commit", "-q", "-m", "Update all-time peaks");
+    git("push", "-q", "origin", "HEAD:data");
+    lastPush = Date.now(); dirty = false;
+  } catch (e) { console.error("push failed:", e.message); }
+}
+
+const ids = await universeIds();
+const end = Date.now() + durationMs;
+do {
+  try { const t = await measure(ids); console.log(new Date().toISOString(), "playing", t); }
+  catch (e) { console.error(e.message); }
+  save();
+  if (Date.now() + intervalMs >= end) break;
+  await new Promise(r => setTimeout(r, intervalMs));
+} while (true);
+save(true);

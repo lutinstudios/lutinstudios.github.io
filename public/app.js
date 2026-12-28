@@ -91,10 +91,20 @@
     return r.json();
   }
 
+  const SHARED_PEAKS_URL = "https://raw.githubusercontent.com/lutinstudios/lutinstudios.github.io/data/peaks.json";
   // Browser-only fallback (static hosting): same payload shape as the server.
   const Local = {
     config: null, uids: {}, thumbs: {}, history: [], peaks: { total: { value: 0, at: null }, games: {} },
-    lastGames: [], updatedAt: null, error: null, lastThumbs: 0,
+    lastGames: [], updatedAt: null, error: null, lastThumbs: 0, shared: null, lastShared: 0,
+    // all-time peaks measured 24/7 by the GitHub Action (scripts/track-peaks.mjs), same for every visitor
+    async loadShared() {
+      if (Date.now() - this.lastShared < 60e3) return;
+      this.lastShared = Date.now();
+      try {
+        const r = await fetch(`${SHARED_PEAKS_URL}?t=${Math.floor(Date.now() / 60e3)}`, { cache: "no-store" });
+        if (r.ok) this.shared = await r.json();
+      } catch {}
+    },
     async rbx(sub, p) {
       const r = await fetch(`https://${sub}.roproxy.com${p}`);
       if (!r.ok) throw new Error(`${sub} HTTP ${r.status}`);
@@ -141,6 +151,7 @@
           for (const t of th.data || []) (this.thumbs[t.universeId] ??= {}).thumbs = (t.thumbnails || []).filter(x => x.state === "Completed").map(x => x.imageUrl);
         }).catch(() => { this.lastThumbs = 0; });
       }
+      await this.loadShared();
       const games = await this.rbx("games", `/v1/games?universeIds=${ids}`);
       let votes = { data: [] };
       if (!this.noVotes) try { votes = await this.rbx("games", `/v1/games/votes?universeIds=${ids}`); } catch { this.noVotes = true; }
@@ -155,8 +166,14 @@
         const tv = v.upVotes + v.downVotes;
         const pk = (this.peaks.games[uid] ??= { value: 0, at: null });
         if (g.playing > pk.value) { pk.value = g.playing; pk.at = now; }
-        const hub = typeof cfg.peakCCU === "number" && cfg.peakCCU >= pk.value;
-        const peak = hub ? cfg.peakCCU : pk.value, peakAt = hub ? (cfg.peakDate ? Date.parse(cfg.peakDate) : null) : pk.at;
+        // best of: Creator Hub record (config), shared 24/7 measurement, this browser's own measurement
+        const cands = [{ value: pk.value, at: pk.at }];
+        const sh = this.shared?.games?.[uid];
+        if (sh && typeof sh.value === "number") cands.push({ value: sh.value, at: sh.at ? Date.parse(sh.at) : null, shared: true });
+        if (typeof cfg.peakCCU === "number") cands.push({ value: cfg.peakCCU, at: cfg.peakDate ? Date.parse(cfg.peakDate) : null, hub: true });
+        const top = cands.reduce((b, c) => (c.value > b.value || (c.value === b.value && (c.hub || c.shared)) ? c : b));
+        const hub = !!(top.hub || top.shared);
+        const peak = Math.max(top.value, g.playing), peakAt = top.value >= g.playing ? top.at : now;
         return {
           order, universeId: uid, placeId: g.rootPlaceId, name: cfg.title || g.name, tagline: cfg.tagline || "",
           playing: g.playing, visits: g.visits, favorites: g.favoritedCount, upVotes: v.upVotes, downVotes: v.downVotes,
@@ -168,6 +185,8 @@
       const tp = this.lastGames.reduce((s, g) => s + g.playing, 0);
       const tvis = this.lastGames.reduce((s, g) => s + g.visits, 0);
       if (tp > this.peaks.total.value) this.peaks.total = { value: tp, at: now };
+      const st = this.shared?.total;
+      if (st && st.value > this.peaks.total.value) this.peaks.total = { value: st.value, at: st.at ? Date.parse(st.at) : null };
       const last = this.history[this.history.length - 1];
       if (!last || now - last.t >= 10e3) {
         this.history.push({ t: now, p: tp, v: tvis, g: Object.fromEntries(this.lastGames.map(g => [g.universeId, g.visits])) });
@@ -471,7 +490,7 @@
       if (g.genre) chips.push(g.genre);
       if (g.maxPlayers) chips.push(`${g.maxPlayers} / server`);
       if (g.visits24h) chips.push(`+${compact(g.visits24h)} visits 24h`);
-      if (g.peakFromCreatorHub || g.peak >= 100) chips.push(`peak ${g.peak.toLocaleString("en-US")} CCU`);
+      chips.push(`all-time peak ${Math.max(g.peak || 0, g.playing || 0).toLocaleString("en-US")} CCU`);
       const metaHtml = chips.map(c => `<span class="chip">${esc(c)}</span>`).join("");
       const meta = $('[data-k="meta"]', el); if (meta.innerHTML !== metaHtml) meta.innerHTML = metaHtml;
 
