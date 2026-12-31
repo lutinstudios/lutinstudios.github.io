@@ -162,7 +162,7 @@
       this.lastGames = this.config.games.map((cfg, order) => {
         const uid = this.uids[String(cfg.placeId)], g = by[uid];
         if (!g) return null;
-        const v = vm[uid] || old[uid] || cfg.votesFallback || { upVotes: 0, downVotes: 0 };
+        const v = vm[uid] || this.shared?.votes?.[uid] || old[uid] || cfg.votesFallback || { upVotes: 0, downVotes: 0 };
         const tv = v.upVotes + v.downVotes;
         const pk = (this.peaks.games[uid] ??= { value: 0, at: null });
         if (g.playing > pk.value) { pk.value = g.playing; pk.at = now; }

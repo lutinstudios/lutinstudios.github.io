@@ -37,7 +37,20 @@ async function universeIds() {
   return ids;
 }
 
-let dirty = false, lastPush = 0;
+let dirty = false, lastPush = 0, lastVotes = 0;
+// likes/dislikes: the browser cannot read them (proxy returns 403), so the site takes them from this file
+async function votes(ids) {
+  if (Date.now() - lastVotes < 300e3) return;
+  lastVotes = Date.now();
+  try {
+    const { data = [] } = await getJSON(`/v1/games/votes?universeIds=${ids.join(",")}`);
+    peaks.votes ??= {};
+    for (const v of data) {
+      const o = peaks.votes[v.id];
+      if (!o || o.upVotes !== v.upVotes || o.downVotes !== v.downVotes) { peaks.votes[v.id] = { upVotes: v.upVotes, downVotes: v.downVotes }; dirty = true; }
+    }
+  } catch (e) { console.error("votes:", e.message); }
+}
 async function measure(ids) {
   const { data = [] } = await getJSON(`/v1/games?universeIds=${ids.join(",")}`);
   const now = new Date().toISOString();
@@ -72,6 +85,7 @@ function save(force = false) {
 const ids = await universeIds();
 const end = Date.now() + durationMs;
 do {
+  await votes(ids);
   try { const t = await measure(ids); console.log(new Date().toISOString(), "playing", t); }
   catch (e) { console.error(e.message); }
   save();
