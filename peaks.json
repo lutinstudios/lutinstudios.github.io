@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T06:13:40.946Z",
+  "updatedAt": "2026-12-31T21:09:13.910Z",
   "total": {
     "value": 128,
     "at": "2026-12-28T04:50:21.852Z"
@@ -36,19 +36,24 @@
       "name": "Butterfly for Animals"
     },
     "10781866648": {
-      "value": 30,
-      "at": "2026-12-28T04:50:21.852Z",
+      "value": 39,
+      "at": "2026-12-31T21:09:13.907Z",
       "name": "[BETA] Aerial Rivals"
     },
     "10797500036": {
       "value": 18,
       "at": "2026-12-31T06:11:39.941Z",
       "name": "Jetski a Giant Wave"
+    },
+    "10797881207": {
+      "value": 10,
+      "at": "2026-12-31T21:09:13.907Z",
+      "name": "Crowd Up!"
     }
   },
   "votes": {
     "10775667396": {
-      "upVotes": 19375,
+      "upVotes": 19384,
       "downVotes": 320
     },
     "10370591880": {
@@ -69,15 +74,19 @@
     },
     "10747048537": {
       "upVotes": 147,
-      "downVotes": 22
+      "downVotes": 23
     },
     "10781866648": {
-      "upVotes": 115,
-      "downVotes": 35
+      "upVotes": 127,
+      "downVotes": 41
     },
     "10797500036": {
-      "upVotes": 2,
-      "downVotes": 2
+      "upVotes": 3,
+      "downVotes": 3
+    },
+    "10797881207": {
+      "upVotes": 1,
+      "downVotes": 0
     }
   }
 }
