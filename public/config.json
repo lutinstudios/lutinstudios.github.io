@@ -89,6 +89,17 @@
         "upVotes": 1,
         "downVotes": 0
       }
+    },
+    {
+      "placeId": 136368240500188,
+      "title": "Jetski a Giant Wave",
+      "tagline": "Ride waves as big as buildings, fly off the top and land flips, corks and handstands mid-air.",
+      "mau": null,
+      "universeId": 10797500036,
+      "votesFallback": {
+        "upVotes": 2,
+        "downVotes": 2
+      }
     }
   ],
   "team": [
