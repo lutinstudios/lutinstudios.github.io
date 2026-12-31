@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T06:11:39.944Z",
+  "updatedAt": "2026-12-31T06:13:40.946Z",
   "total": {
     "value": 128,
     "at": "2026-12-28T04:50:21.852Z"
@@ -44,6 +44,40 @@
       "value": 18,
       "at": "2026-12-31T06:11:39.941Z",
       "name": "Jetski a Giant Wave"
+    }
+  },
+  "votes": {
+    "10775667396": {
+      "upVotes": 19375,
+      "downVotes": 320
+    },
+    "10370591880": {
+      "upVotes": 6108,
+      "downVotes": 4147
+    },
+    "10753796828": {
+      "upVotes": 544,
+      "downVotes": 179
+    },
+    "10651173410": {
+      "upVotes": 966,
+      "downVotes": 64
+    },
+    "10770390828": {
+      "upVotes": 27,
+      "downVotes": 10
+    },
+    "10747048537": {
+      "upVotes": 147,
+      "downVotes": 22
+    },
+    "10781866648": {
+      "upVotes": 115,
+      "downVotes": 35
+    },
+    "10797500036": {
+      "upVotes": 2,
+      "downVotes": 2
     }
   }
 }
