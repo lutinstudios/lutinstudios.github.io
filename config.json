@@ -16,7 +16,7 @@
       "peakCCU": 5624,
       "universeId": 10775667396,
       "votesFallback": {
-        "upVotes": 19375,
+        "upVotes": 19384,
         "downVotes": 320
       }
     },
@@ -76,7 +76,7 @@
       "universeId": 10747048537,
       "votesFallback": {
         "upVotes": 147,
-        "downVotes": 22
+        "downVotes": 23
       }
     },
     {
@@ -86,8 +86,8 @@
       "mau": null,
       "universeId": 10781866648,
       "votesFallback": {
-        "upVotes": 115,
-        "downVotes": 35
+        "upVotes": 127,
+        "downVotes": 41
       }
     },
     {
@@ -97,8 +97,19 @@
       "mau": null,
       "universeId": 10797500036,
       "votesFallback": {
-        "upVotes": 2,
-        "downVotes": 2
+        "upVotes": 3,
+        "downVotes": 3
+      }
+    },
+    {
+      "placeId": 111262975459853,
+      "title": "Crowd Up!",
+      "tagline": "Grow the biggest crowd, swallow smaller ones and take the crown in fast 2-minute matches.",
+      "mau": null,
+      "universeId": 10797881207,
+      "votesFallback": {
+        "upVotes": 1,
+        "downVotes": 0
       }
     }
   ],
