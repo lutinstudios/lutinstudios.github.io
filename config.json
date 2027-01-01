@@ -100,17 +100,6 @@
         "upVotes": 3,
         "downVotes": 3
       }
-    },
-    {
-      "placeId": 111262975459853,
-      "title": "Crowd Up!",
-      "tagline": "Grow the biggest crowd, swallow smaller ones and take the crown in fast 2-minute matches.",
-      "mau": null,
-      "universeId": 10797881207,
-      "votesFallback": {
-        "upVotes": 1,
-        "downVotes": 0
-      }
     }
   ],
   "team": [
