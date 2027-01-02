@@ -92,23 +92,50 @@
   }
 
   const SHARED_PEAKS_URL = "https://raw.githubusercontent.com/lutinstudios/lutinstudios.github.io/data/peaks.json";
+  const SHARED_PEAKS_API = "https://api.github.com/repos/lutinstudios/lutinstudios.github.io/contents/peaks.json?ref=data";
   // Browser-only fallback (static hosting): same payload shape as the server.
   const Local = {
     config: null, uids: {}, thumbs: {}, history: [], peaks: { total: { value: 0, at: null }, games: {} },
     lastGames: [], updatedAt: null, error: null, lastThumbs: 0, shared: null, lastShared: 0,
     // all-time peaks measured 24/7 by the GitHub Action (scripts/track-peaks.mjs), same for every visitor
-    async loadShared() {
-      if (Date.now() - this.lastShared < 60e3) return;
-      this.lastShared = Date.now();
+    async loadShared(live) {
+      // normal: raw file (CDN, up to 5 min old, fine for peaks/likes)
+      // live fallback: GitHub API copy (fresh, 60 requests/hour per visitor, so at most every 75 s)
+      const key = live ? "lastSharedLive" : "lastShared";
+      if (Date.now() - (this[key] || 0) < (live ? 75e3 : 60e3)) return;
+      this[key] = Date.now();
       try {
-        const r = await fetch(`${SHARED_PEAKS_URL}?t=${Math.floor(Date.now() / 60e3)}`, { cache: "no-store" });
-        if (r.ok) this.shared = await r.json();
+        const r = live
+          ? await fetch(SHARED_PEAKS_API, { headers: { Accept: "application/vnd.github.raw" }, cache: "no-store" })
+          : await fetch(SHARED_PEAKS_URL, { cache: "no-store" });
+        if (!r.ok) return;
+        const j = await r.json();
+        if (!this.shared || Date.parse(j.updatedAt || 0) >= Date.parse(this.shared.updatedAt || 0)) this.shared = j;
       } catch {}
     },
+    // Some networks / ad blockers block one proxy: try several, remember the one that works.
+    proxies: [
+      (sub, p) => `https://${sub}.roproxy.com${p}`,
+      (sub, p) => `https://${sub}.rotunnel.com${p}`,
+      (sub, p) => `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://${sub}.roblox.com${p}`)}`,
+    ],
+    proxyIdx: 0,
     async rbx(sub, p) {
-      const r = await fetch(`https://${sub}.roproxy.com${p}`);
-      if (!r.ok) throw new Error(`${sub} HTTP ${r.status}`);
-      return r.json();
+      let last;
+      for (let k = 0; k < this.proxies.length; k++) {
+        const i = (this.proxyIdx + k) % this.proxies.length;
+        const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), i === 2 ? 12000 : 6000);
+        try {
+          const r = await fetch(this.proxies[i](sub, p), { signal: ctl.signal });
+          if (r.status === 403 || r.status === 404) throw Object.assign(new Error(`${sub} HTTP ${r.status}`), { final: true });
+          if (!r.ok) throw new Error(`${sub} HTTP ${r.status}`);
+          const j = await r.json();
+          this.proxyIdx = i;
+          return j;
+        } catch (e) { last = e; if (e.final) throw e; }
+        finally { clearTimeout(timer); }
+      }
+      throw last || new Error(`${sub} unreachable`);
     },
     async init() {
       this.config = await (await fetch("config.json", { cache: "no-store" })).json();
@@ -152,7 +179,15 @@
         }).catch(() => { this.lastThumbs = 0; });
       }
       await this.loadShared();
-      const games = await this.rbx("games", `/v1/games?universeIds=${ids}`);
+      let games;
+      try { games = await this.rbx("games", `/v1/games?universeIds=${ids}`); }
+      catch (e) {
+        // every proxy blocked for this visitor: use the snapshot the GitHub Action publishes (same data, ~1 min old)
+        await this.loadShared(true);
+        if (!this.shared?.live?.games?.length) throw e;
+        games = { data: this.shared.live.games };
+        for (const [uid, t] of Object.entries(this.shared.live.thumbs || {})) this.thumbs[uid] ??= t;
+      }
       let votes = { data: [] };
       if (!this.noVotes) try { votes = await this.rbx("games", `/v1/games/votes?universeIds=${ids}`); } catch { this.noVotes = true; }
       const vm = Object.fromEntries(votes.data.map(v => [v.id, v]));
