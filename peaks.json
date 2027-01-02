@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-31T21:09:13.910Z",
+  "updatedAt": "2027-01-02T01:37:16.915Z",
   "total": {
-    "value": 128,
-    "at": "2026-12-28T04:50:21.852Z"
+    "value": 1029,
+    "at": "2027-01-02T01:37:16.659Z"
   },
   "games": {
     "10775667396": {
@@ -11,8 +11,8 @@
       "name": "[😈TD!] Throw Devil Fruits For Anime"
     },
     "10370591880": {
-      "value": 1,
-      "at": "2026-12-28T04:50:21.852Z",
+      "value": 2,
+      "at": "2027-01-02T01:37:16.659Z",
       "name": "[👟X1.000.000🏆X25]+1 Speed MineCart Escape"
     },
     "10753796828": {
@@ -36,13 +36,13 @@
       "name": "Butterfly for Animals"
     },
     "10781866648": {
-      "value": 39,
-      "at": "2026-12-31T21:09:13.907Z",
+      "value": 784,
+      "at": "2027-01-02T01:37:16.659Z",
       "name": "[BETA] Aerial Rivals"
     },
     "10797500036": {
-      "value": 18,
-      "at": "2026-12-31T06:11:39.941Z",
+      "value": 187,
+      "at": "2027-01-02T01:37:16.659Z",
       "name": "Jetski a Giant Wave"
     },
     "10797881207": {
@@ -53,12 +53,12 @@
   },
   "votes": {
     "10775667396": {
-      "upVotes": 19384,
+      "upVotes": 19400,
       "downVotes": 320
     },
     "10370591880": {
       "upVotes": 6108,
-      "downVotes": 4147
+      "downVotes": 4148
     },
     "10753796828": {
       "upVotes": 544,
@@ -73,20 +73,211 @@
       "downVotes": 10
     },
     "10747048537": {
-      "upVotes": 147,
+      "upVotes": 152,
       "downVotes": 23
     },
     "10781866648": {
-      "upVotes": 127,
-      "downVotes": 41
+      "upVotes": 206,
+      "downVotes": 48
     },
     "10797500036": {
-      "upVotes": 3,
-      "downVotes": 3
+      "upVotes": 15,
+      "downVotes": 8
     },
     "10797881207": {
       "upVotes": 1,
       "downVotes": 0
+    }
+  },
+  "live": {
+    "at": "2027-01-02T01:37:16.659Z",
+    "games": [
+      {
+        "id": 10775667396,
+        "rootPlaceId": 91473411977820,
+        "name": "[😈TD!] Throw Devil Fruits For Anime",
+        "playing": 46,
+        "visits": 1959297,
+        "favoritedCount": 141943,
+        "maxPlayers": 6,
+        "genre_l1": "Simulation",
+        "genre_l2": "Incremental Simulator",
+        "created": "2026-11-10T12:06:58.86Z",
+        "updated": "2027-01-01T21:16:49.203Z",
+        "canonicalUrlPath": "/games/91473411977820/Throw-Devil-Fruits-For-Anime"
+      },
+      {
+        "id": 10370591880,
+        "rootPlaceId": 82176277666698,
+        "name": "[👟X1.000.000🏆X25]+1 Speed MineCart Escape",
+        "playing": 2,
+        "visits": 5926676,
+        "favoritedCount": 9316,
+        "maxPlayers": 15,
+        "genre_l1": "Obby & Platformer",
+        "genre_l2": "Runner",
+        "created": "2026-06-21T16:13:19.789Z",
+        "updated": "2026-11-07T00:10:34.6Z",
+        "canonicalUrlPath": "/games/82176277666698/1-Speed-MineCart-Escape"
+      },
+      {
+        "id": 10753796828,
+        "rootPlaceId": 79042979041505,
+        "name": "Greedy Eggs🥚",
+        "playing": 0,
+        "visits": 334806,
+        "favoritedCount": 1266,
+        "maxPlayers": 4,
+        "genre_l1": "Simulation",
+        "genre_l2": "Tycoon",
+        "created": "2026-08-22T19:49:39.715Z",
+        "updated": "2026-12-13T19:24:02.37Z",
+        "canonicalUrlPath": "/games/79042979041505/Greedy-Eggs"
+      },
+      {
+        "id": 10651173410,
+        "rootPlaceId": 77633911436182,
+        "name": "🐔+1 Chicken Keyboard Escape",
+        "playing": 0,
+        "visits": 222618,
+        "favoritedCount": 728,
+        "maxPlayers": 15,
+        "genre_l1": "Obby & Platformer",
+        "genre_l2": "Runner",
+        "created": "2026-08-07T21:32:49.341Z",
+        "updated": "2026-11-01T20:15:58.597Z",
+        "canonicalUrlPath": "/games/77633911436182/1-Chicken-Keyboard-Escape"
+      },
+      {
+        "id": 10770390828,
+        "rootPlaceId": 127268459315915,
+        "name": "Where is my Kukirin?",
+        "playing": 0,
+        "visits": 33537,
+        "favoritedCount": 366,
+        "maxPlayers": 20,
+        "genre_l1": "Simulation",
+        "genre_l2": "Incremental Simulator",
+        "created": "2026-10-11T15:57:26.602Z",
+        "updated": "2026-11-21T11:51:58.995Z",
+        "canonicalUrlPath": "/games/127268459315915/Where-is-my-Kukirin"
+      },
+      {
+        "id": 10747048537,
+        "rootPlaceId": 117449761871368,
+        "name": "Butterfly for Animals",
+        "playing": 10,
+        "visits": 31484,
+        "favoritedCount": 911,
+        "maxPlayers": 5,
+        "genre_l1": "Simulation",
+        "genre_l2": "Tycoon",
+        "created": "2026-08-20T21:43:49.319Z",
+        "updated": "2026-12-29T16:41:26.61Z",
+        "canonicalUrlPath": "/games/117449761871368/Butterfly-for-Animals"
+      },
+      {
+        "id": 10781866648,
+        "rootPlaceId": 78248247281681,
+        "name": "[BETA] Aerial Rivals",
+        "playing": 784,
+        "visits": 64664,
+        "favoritedCount": 1507,
+        "maxPlayers": 12,
+        "genre_l1": "Sports & Racing",
+        "genre_l2": "Sports",
+        "created": "2026-12-06T16:49:37.25Z",
+        "updated": "2027-01-01T20:56:54.324Z",
+        "canonicalUrlPath": "/games/78248247281681/Aerial-Rivals"
+      },
+      {
+        "id": 10797500036,
+        "rootPlaceId": 136368240500188,
+        "name": "Jetski a Giant Wave",
+        "playing": 187,
+        "visits": 11532,
+        "favoritedCount": 210,
+        "maxPlayers": 12,
+        "genre_l1": "Sports & Racing",
+        "genre_l2": "Sports",
+        "created": "2026-12-30T17:00:59.875Z",
+        "updated": "2027-01-01T22:03:21.645Z",
+        "canonicalUrlPath": "/games/136368240500188/Jetski-a-Giant-Wave"
+      }
+    ],
+    "thumbs": {
+      "10370591880": {
+        "icon": "https://tr.rbxcdn.com/180DAY-1253f17be65eba99c110812ad78334c1/512/512/Image/Png/noFilter",
+        "thumbs": [
+          "https://tr.rbxcdn.com/180DAY-9d71f11a47a5601ed9d39f0d0259ec19/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-9bf6f747a7085cdddb3bf1f80aaf4309/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-c44a5555f478f274cfff3e1b24dcb359/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-ff2d1c14136dcbc48c117fe3b5d6c47a/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-2109907a2a2fd4aaf31e1ecdf8338da4/768/432/Image/Png/noFilter"
+        ]
+      },
+      "10781866648": {
+        "icon": "https://tr.rbxcdn.com/180DAY-79016c7670829e8acb0d84cfb742a766/512/512/Image/Png/noFilter",
+        "thumbs": [
+          "https://tr.rbxcdn.com/180DAY-1b06773f3334de5645d93ec2dc823b9b/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-eaeb3d6332f260197f9ed8cbc9806e4e/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-5b3bf9ed78e6f8b1372751f8b03ad6ca/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-f30fa51a9e37c6d653b69d3bf082dc88/768/432/Image/Png/noFilter"
+        ]
+      },
+      "10651173410": {
+        "icon": "https://tr.rbxcdn.com/180DAY-65af0ffb15a277ecaeb74c64c7bb13cc/512/512/Image/Png/noFilter",
+        "thumbs": [
+          "https://tr.rbxcdn.com/180DAY-91e6663222b8752873ab8a120fda2db2/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-f45a89043dda50a7bca049b3d68c4e60/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-6d0fe4841943629654c17b1f08f227ed/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-bd1c1e1f0cec05ee905e1fd23835ccee/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-90da87801ff9d8f3fad72ac296948e69/768/432/Image/Png/noFilter"
+        ]
+      },
+      "10775667396": {
+        "icon": "https://tr.rbxcdn.com/180DAY-b1d49dd479a26e907141072ef196e469/512/512/Image/Png/noFilter",
+        "thumbs": [
+          "https://tr.rbxcdn.com/180DAY-4fc7e87d300b48f1c3c20df130560b5b/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-8da7c35e69b25d32c2a915eaf26cf152/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-10f7f1d8e3345f4e757985bb6a878c80/768/432/Image/Png/noFilter"
+        ]
+      },
+      "10747048537": {
+        "icon": "https://tr.rbxcdn.com/180DAY-422b5bf7954e36b783cefb42451cf27f/512/512/Image/Png/noFilter",
+        "thumbs": [
+          "https://tr.rbxcdn.com/180DAY-8a4af05be85c349c0140514471228528/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-9b49063da7064b2dd371bc4f3ec6830a/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-9075ae7ac7b585db3b604fe54b3250d6/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-05c60ac31e3f78c9926f0466b359b1ef/768/432/Image/Png/noFilter"
+        ]
+      },
+      "10770390828": {
+        "icon": "https://tr.rbxcdn.com/180DAY-bf2e396b8529f594b4db80f5afa9449c/512/512/Image/Png/noFilter",
+        "thumbs": [
+          "https://tr.rbxcdn.com/180DAY-5569dfb38b97683fcc8f647a06cc88af/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-b4ee56d5941f46c01a4f8b14d6332b98/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-1a6aed22acb0544e78e146903c0cf3e8/768/432/Image/Png/noFilter"
+        ]
+      },
+      "10753796828": {
+        "icon": "https://tr.rbxcdn.com/180DAY-1ffba153492d80e64b4c9fe416a5f8cf/512/512/Image/Png/noFilter",
+        "thumbs": [
+          "https://tr.rbxcdn.com/180DAY-524fd624c76ed9bfd27158d0860c7a1a/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-a2b2c9cd42402fd44dd79b6b33cff901/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-177611cceead1313f45615624691029a/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-ddf1883b4b3f8123bfb7fcb3f05e2393/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-84ddea92c0c98a93dcccf54cb725ed66/768/432/Image/Png/noFilter"
+        ]
+      },
+      "10797500036": {
+        "icon": "https://tr.rbxcdn.com/180DAY-75ad35a5770fe008d30eb9b0a1b87e78/512/512/Image/Png/noFilter",
+        "thumbs": [
+          "https://tr.rbxcdn.com/180DAY-f7cae8b80b0dc4d02efc5e4c7ed7e47f/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-40eceb832bfb3fb33d95f8ef43020bd5/768/432/Image/Png/noFilter",
+          "https://tr.rbxcdn.com/180DAY-e7111e9078717b6812e6594fe6e1babb/768/432/Image/Png/noFilter"
+        ]
+      }
     }
   }
 }
